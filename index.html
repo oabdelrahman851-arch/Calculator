@@ -1,252 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Scientific Calculator</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Abdelrahman | Software Engineer</title>
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #121212; /* ستايل دارك مود مريح */
-            color: #ffffff;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-        .calculator {
-            background-color: #1e1e24;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            width: 380px;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        .display {
-            background-color: #2b2b36;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            text-align: right;
-            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-        }
+body{
+    font-family:'Inter', sans-serif;
+    background:#0a0a0a;
+    color:#e5e5e5;
+    line-height:1.7;
+}
 
-        .display .history {
-            min-height: 20px;
-            font-size: 14px;
-            color: #8c8c9a;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
-        }
+/* Layout */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:80px 20px;
+}
 
-        .display .current {
-            font-size: 32px;
-            color: #ffffff;
-            font-weight: 600;
-            word-wrap: break-word;
-            max-width: 100%;
-        }
+/* Header */
+header{
+    margin-bottom:80px;
+}
 
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
+.name{
+    font-size:52px;
+    font-weight:700;
+    letter-spacing:-1px;
+}
 
-        button {
-            border: none;
-            outline: none;
-            background-color: #383844;
-            color: #ffffff;
-            font-size: 16px;
-            padding: 15px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
+.role{
+    color:#a3a3a3;
+    font-size:18px;
+    margin-top:10px;
+}
 
-        button:hover {
-            background-color: #4a4a5a;
-            transform: translateY(-2px);
-        }
+/* Sections */
+.section{
+    margin-bottom:70px;
+}
 
-        button:active {
-            transform: translateY(1px);
-            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
-        }
+.title{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:20px;
+    color:#ffffff;
+    border-left:3px solid #ffffff;
+    padding-left:12px;
+}
 
-        /* تخصيص ألوان الأزرار */
-        .btn-operator {
-            background-color: #ff9f43;
-            color: #fff;
-            font-weight: bold;
-            font-size: 18px;
-        }
+p{
+    color:#b5b5b5;
+    max-width:800px;
+}
 
-        .btn-operator:hover {
-            background-color: #ffb169;
-        }
+/* Skills */
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:10px;
+}
 
-        .btn-action {
-            background-color: #ee5253;
-            color: #fff;
-            font-weight: bold;
-        }
+.skill{
+    border:1px solid #2a2a2a;
+    padding:8px 14px;
+    font-size:14px;
+    color:#d4d4d4;
+}
 
-        .btn-action:hover {
-            background-color: #ff6b6b;
-        }
+/* Projects */
+.project{
+    margin-bottom:20px;
+}
 
-        .btn-equal {
-            background-color: #10ac84;
-            color: white;
-            grid-column: span 2;
-            font-weight: bold;
-            font-size: 20px;
-        }
+.project h3{
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:5px;
+}
 
-        .btn-equal:hover {
-            background-color: #1dd1a1;
-        }
+.project p{
+    font-size:14px;
+    color:#9ca3af;
+}
 
-        .btn-advanced {
-            background-color: #222f3e;
-            color: #0abde3;
-            font-size: 14px;
-        }
+/* Footer */
+footer{
+    margin-top:80px;
+    color:#6b7280;
+    font-size:13px;
+    text-align:center;
+}
+</style>
 
-        .btn-advanced:hover {
-            background-color: #2e3d50;
-        }
-    </style>
 </head>
+
 <body>
 
-    <div class="calculator">
-        <div class="display">
-            <div class="history" id="history"></div>
-            <div class="current" id="display">0</div>
-        </div>
-        <div class="buttons">
-            <button class="btn-advanced" onclick="appendValue('sin(')">sin</button>
-            <button class="btn-advanced" onclick="appendValue('cos(')">cos</button>
-            <button class="btn-advanced" onclick="appendValue('tan(')">tan</button>
-            <button class="btn-advanced" onclick="appendValue('(')">(</button>
-            <button class="btn-advanced" onclick="appendValue(')')">)</button>
+<div class="container">
 
-            <button class="btn-advanced" onclick="appendValue('log(')">log</button>
-            <button class="btn-advanced" onclick="appendValue('ln(')">ln</button>
-            <button class="btn-advanced" onclick="appendValue('√(')">√</button>
-            <button class="btn-advanced" onclick="appendValue('^')">^</button>
-            <button class="btn-action" onclick="clearDisplay()">AC</button>
+<header>
+    <div class="name">Omar Abdelrahman</div>
+    <div class="role">Web Developer | Software Developer</div>
+</header>
 
-            <button class="btn-advanced" onclick="appendValue('π')">π</button>
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button class="btn-operator" onclick="appendValue('÷')">÷</button>
+<section class="section">
+    <div class="title">ABOUT</div>
+    <p>
+        I am a passionate web developer from Egypt focused on building modern,
+        responsive, and functional web applications. I develop real-world projects
+        such as e-commerce platforms, tools, and interactive websites using HTML,
+        CSS, and Java.
+    </p>
+</section>
 
-            <button class="btn-advanced" onclick="appendValue('e')">e</button>
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button class="btn-operator" onclick="appendValue('×')">×</button>
+<section class="section">
+    <div class="title">SKILLS</div>
+    <div class="skills">
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">Java</div>
+        <div class="skill">Python</div>
+        <div class="skill">Responsive Design</div>
+        <div class="skill">UI Design</div>
+        <div class="skill">Web Development</div>
+    </div>
+</section>
 
-            <button class="btn-action" onclick="deleteLast()">DEL</button>
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
-            <button class="btn-operator" onclick="appendValue('-')">-</button>
+<section class="section">
+    <div class="title">PROJECTS</div>
 
-            <button onclick="appendValue('.')">.</button>
-            <button onclick="appendValue('0')">0</button>
-            <button class="btn-equal" onclick="calculateResult()">=</button>
-            <button class="btn-operator" onclick="appendValue('+')">+</button>
-        </div>
+    <div class="project">
+        <h3>SmartTech</h3>
+        <p>E-commerce website with modern UI and product system.</p>
     </div>
 
-    <script>
-        const display = document.getElementById('display');
-        const historyDisplay = document.getElementById('history');
-        let currentInput = '';
+    <div class="project">
+        <h3>Edit Image</h3>
+        <p>Online image editing tool with real-time processing features.</p>
+    </div>
 
-        // دالة لإضافة الأرقام والرموز للشاشة
-        function appendValue(value) {
-            if (currentInput === '0' && value !== '.') {
-                currentInput = '';
-            }
-            currentInput += value;
-            updateDisplay();
-        }
+    <div class="project">
+        <h3>Restaurant Website</h3>
+        <p>Fully responsive restaurant website with menu and design system.</p>
+    </div>
 
-        // مسح الشاشة بالكامل
-        function clearDisplay() {
-            currentInput = '0';
-            historyDisplay.innerText = '';
-            updateDisplay();
-        }
+    <div class="project">
+        <h3>AMR Store</h3>
+        <p>Online store project with product showcase and UI system.</p>
+    </div>
 
-        // مسح آخر عنصر (Backspace)
-        function deleteLast() {
-            currentInput = currentInput.toString().slice(0, -1);
-            if (currentInput === '') {
-                currentInput = '0';
-            }
-            updateDisplay();
-        }
+    <div class="project">
+        <h3>Omar Play</h3>
+        <p>Interactive gaming website platform.</p>
+    </div>
+</section>
 
-        // تحديث النص على الشاشة
-        function updateDisplay() {
-            display.innerText = currentInput;
-        }
+<section class="section">
+    <div class="title">CONTACT</div>
+    <p>Email: your-email@example.com</p>
+    <p>Location: Egypt</p>
+</section>
 
-        // دالة الحساب واستبدال الرموز الرياضية بما يقابلها في الجافاسكريبت
-        function calculateResult() {
-            try {
-                let expression = currentInput;
+<footer>
+    © 2026 Omar Abdelrahman — All rights reserved
+</footer>
 
-                // نقل العملية للـ history
-                historyDisplay.innerText = expression + ' =';
+</div>
 
-                // معالجة الرموز عشان الجافاسكريبت تفهمها
-                expression = expression.replace(/×/g, '*');
-                expression = expression.replace(/÷/g, '/');
-                expression = expression.replace(/\^/g, '**');
-                expression = expression.replace(/π/g, 'Math.PI');
-                expression = expression.replace(/e/g, 'Math.E');
-                expression = expression.replace(/sin\(/g, 'Math.sin(');
-                expression = expression.replace(/cos\(/g, 'Math.cos(');
-                expression = expression.replace(/tan\(/g, 'Math.tan(');
-                expression = expression.replace(/log\(/g, 'Math.log10(');
-                expression = expression.replace(/ln\(/g, 'Math.log(');
-                expression = expression.replace(/√\(/g, 'Math.sqrt(');
-
-                // تنفيذ العملية الحسابية بأمان
-                let result = new Function('return ' + expression)();
-
-                // معالجة الأرقام الطويلة جداً
-                if (result % 1 !== 0) {
-                    result = parseFloat(result.toFixed(8)); // تقريب الأرقام العشرية
-                }
-
-                currentInput = result.toString();
-                updateDisplay();
-
-            } catch (error) {
-                currentInput = 'Error';
-                updateDisplay();
-                setTimeout(clearDisplay, 1500); // مسح الشاشة بعد ثانية ونص لو فيه خطأ (زي قسمة على صفر أو أقواس ناقصة)
-            }
-        }
-    </script>
 </body>
 </html>
