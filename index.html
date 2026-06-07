@@ -1,183 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omar Abdelrahman | Software Engineer</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:'Inter', sans-serif;
-    background:#0a0a0a;
-    color:#e5e5e5;
-    line-height:1.7;
-}
-
-/* Layout */
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:80px 20px;
-}
-
-/* Header */
-header{
-    margin-bottom:80px;
-}
-
-.name{
-    font-size:52px;
-    font-weight:700;
-    letter-spacing:-1px;
-}
-
-.role{
-    color:#a3a3a3;
-    font-size:18px;
-    margin-top:10px;
-}
-
-/* Sections */
-.section{
-    margin-bottom:70px;
-}
-
-.title{
-    font-size:22px;
-    font-weight:600;
-    margin-bottom:20px;
-    color:#ffffff;
-    border-left:3px solid #ffffff;
-    padding-left:12px;
-}
-
-p{
-    color:#b5b5b5;
-    max-width:800px;
-}
-
-/* Skills */
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:10px;
-}
-
-.skill{
-    border:1px solid #2a2a2a;
-    padding:8px 14px;
-    font-size:14px;
-    color:#d4d4d4;
-}
-
-/* Projects */
-.project{
-    margin-bottom:20px;
-}
-
-.project h3{
-    font-size:16px;
-    font-weight:600;
-    margin-bottom:5px;
-}
-
-.project p{
-    font-size:14px;
-    color:#9ca3af;
-}
-
-/* Footer */
-footer{
-    margin-top:80px;
-    color:#6b7280;
-    font-size:13px;
-    text-align:center;
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar Abdelrahman | Web Developer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 25px;
+        }
+        
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero h1 {
+            font-size: 70px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        
+        .hero h2 {
+            font-size: 22px;
+            color: #8b8b8b;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+        
+        .hero p {
+            max-width: 700px;
+            color: #bdbdbd;
+            font-size: 18px;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 28px;
+            border: 1px solid #333;
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+        
+        .btn:hover {
+            background: white;
+            color: black;
+        }
+        
+        section {
+            padding: 90px 0;
+            border-top: 1px solid #1f1f1f;
+        }
+        
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+        
+        .about {
+            max-width: 800px;
+            color: #bdbdbd;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .skill {
+            border: 1px solid #2f2f2f;
+            padding: 10px 18px;
+            border-radius: 50px;
+            color: #d1d1d1;
+        }
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .project {
+            background: #111111;
+            border: 1px solid #222;
+            padding: 25px;
+            transition: .3s;
+        }
+        
+        .project:hover {
+            transform: translateY(-5px);
+        }
+        
+        .project h3 {
+            margin-bottom: 10px;
+        }
+        
+        .project p {
+            color: #a8a8a8;
+            font-size: 15px;
+        }
+        
+        .contact p {
+            color: #bdbdbd;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #1f1f1f;
+            color: #777;
+        }
+        
+        @media(max-width:768px) {
+            
+            .hero h1 {
+                font-size: 45px;
+            }
+            
+            .hero h2 {
+                font-size: 18px;
+            }
+            
+        }
+    </style>
 </head>
 
 <body>
-
-<div class="container">
-
-<header>
-    <div class="name">Omar Abdelrahman</div>
-    <div class="role">Web Developer | Software Developer</div>
-</header>
-
-<section class="section">
-    <div class="title">ABOUT</div>
-    <p>
-        I am a passionate web developer from Egypt focused on building modern,
-        responsive, and functional web applications. I develop real-world projects
-        such as e-commerce platforms, tools, and interactive websites using HTML,
-        CSS, and Java.
-    </p>
-</section>
-
-<section class="section">
-    <div class="title">SKILLS</div>
-    <div class="skills">
-        <div class="skill">HTML5</div>
-        <div class="skill">CSS3</div>
-        <div class="skill">Java</div>
-        <div class="skill">Python</div>
-        <div class="skill">Responsive Design</div>
-        <div class="skill">UI Design</div>
-        <div class="skill">Web Development</div>
+    
+    <div class="container">
+        
+        <header>
+            
+            <div class="hero">
+                
+                <div>
+                    
+                    <h1>Omar Abdelrahman</h1>
+                    
+                    <h2>Web Developer</h2>
+                    
+                    <p>
+                        I am a self-taught web developer from Egypt who enjoys building modern websites,
+                        interactive web applications, and digital experiences. I focus on creating clean,
+                        responsive, and user-friendly projects.
+                    </p>
+                    
+                    <a href="#projects" class="btn">View My Projects</a>
+                    
+                </div>
+                
+            </div>
+            
+        </header>
+        
+        <section id="about">
+            
+            <h2 class="section-title">About Me</h2>
+            
+            <p class="about">
+                I have developed multiple web projects including online stores, educational websites,
+                AI-powered platforms, business websites, and web tools. I continuously improve my
+                skills through hands-on development and real-world projects.
+            </p>
+            
+        </section>
+        
+        <section>
+            
+            <h2 class="section-title">Skills</h2>
+            
+            <div class="skills">
+                
+                <div class="skill">HTML5</div>
+                <div class="skill">CSS</div>
+                <div class="skill">Java</div>
+                <div class="skill">Python</div>
+                <div class="skill">Responsive Design</div>
+                <div class="skill">UI Design</div>
+                <div class="skill">Frontend Development</div>
+                <div class="skill">GitHub Pages</div>
+                
+            </div>
+            
+        </section>
+        
+        <section id="projects">
+            
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="projects">
+                
+                <div class="project">
+                    <h3>SmartTech</h3>
+                    <p>Technology and e-commerce website with a modern interface.</p>
+                </div>
+                
+                <div class="project">
+                    <h3>Edit Image</h3>
+                    <p>Online image editing tool with interactive features.</p>
+                </div>
+                
+                <div class="project">
+                    <h3>Restaurant Omar</h3>
+                    <p>Modern restaurant website with responsive design.</p>
+                </div>
+                
+                <div class="project">
+                    <h3>Shaarawy AI</h3>
+                    <p>AI-powered web platform designed for interactive experiences.</p>
+                </div>
+                
+                <div class="project">
+                    <h3>Finance Guide</h3>
+                    <p>Financial information and educational website.</p>
+                </div>
+                
+                <div class="project">
+                    <h3>Omar Store</h3>
+                    <p>Online store project showcasing products and services.</p>
+                </div>
+                
+            </div>
+            
+        </section>
+        
+        <section>
+            
+            <h2 class="section-title">Contact</h2>
+            
+            <div class="contact">
+                
+                <p>Location: Egypt</p>
+                <p>Portfolio: Add your website link</p>
+                <p>Email: Add your email</p>
+                
+            </div>
+            
+        </section>
+        
+        <footer>
+            
+            © 2026 Omar Abdelrahman
+            
+        </footer>
+        
     </div>
-</section>
-
-<section class="section">
-    <div class="title">PROJECTS</div>
-
-    <div class="project">
-        <h3>SmartTech</h3>
-        <p>E-commerce website with modern UI and product system.</p>
-    </div>
-
-    <div class="project">
-        <h3>Edit Image</h3>
-        <p>Online image editing tool with real-time processing features.</p>
-    </div>
-
-    <div class="project">
-        <h3>Restaurant Website</h3>
-        <p>Fully responsive restaurant website with menu and design system.</p>
-    </div>
-
-    <div class="project">
-        <h3>AMR Store</h3>
-        <p>Online store project with product showcase and UI system.</p>
-    </div>
-
-    <div class="project">
-        <h3>Omar Play</h3>
-        <p>Interactive gaming website platform.</p>
-    </div>
-</section>
-
-<section class="section">
-    <div class="title">CONTACT</div>
-    <p>Email: your-email@example.com</p>
-    <p>Location: Egypt</p>
-</section>
-
-<footer>
-    © 2026 Omar Abdelrahman — All rights reserved
-</footer>
-
-</div>
-
+    
 </body>
+
 </html>
